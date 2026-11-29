@@ -14,6 +14,12 @@ spec:
           repository: otel/opentelemetry-collector-contrib
         command:
           name: otelcol-contrib
+        extraEnvs:                              # NEW: inject the API key from the secret
+          - name: DD_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: datadog
+                key: api-key
         ports:
           prom-metrics:
             enabled: true
@@ -28,6 +34,19 @@ spec:
           limits: { memory: 512Mi }
         config:
           exporters:
+          connectors:                           # NEW: computes APM stats for Datadog
+            datadog/connector: {}
+          exporters:
+            otlp/jaeger:
+              endpoint: jaeger.observability:4317
+              tls: { insecure: true }
+            prometheus:
+              endpoint: 0.0.0.0:8889
+            debug: {}
+            datadog:                            # NEW
+              api:
+                key: ${env:DD_API_KEY}
+                site: datadoghq.eu              # or datadoghq.com — must match your account!
             otlp/jaeger:
               endpoint: jaeger.observability:4317
               tls: { insecure: true }
@@ -39,11 +58,11 @@ spec:
               traces:
                 receivers: [otlp]
                 processors: [memory_limiter, batch]
-                exporters: [otlp/jaeger, debug]
+                exporters: [otlp/jaeger, datadog/connector, datadog]
               metrics:
-                receivers: [otlp]
+                receivers: [otlp, datadog/connector]
                 processors: [memory_limiter, batch]
-                exporters: [prometheus]
+                exporters: [prometheus, datadog]
               logs: null
   destination: { server: https://kubernetes.default.svc, namespace: observability }
   syncPolicy:
