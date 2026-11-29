@@ -28,14 +28,22 @@ resource "aws_eks_cluster" "this" {
   vpc_config {
     subnet_ids              = var.subnet_ids
     endpoint_private_access = true
-    endpoint_public_access  = true
+    endpoint_public_access  = var.endpoint_public_access
+    public_access_cidrs     = var.endpoint_public_access ? var.public_access_cidrs : null
+  }
+
+  encryption_config {
+    provider {
+      key_arn = aws_kms_key.eks.arn
+    }
+    resources = ["secrets"]
   }
 
   access_config {
     authentication_mode = "API"
   }
 
-  enabled_cluster_log_types = ["api", "audit", "authenticator"]
+  enabled_cluster_log_types = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
 
   depends_on = [aws_iam_role_policy_attachment.cluster]
 }
@@ -85,4 +93,16 @@ resource "aws_eks_node_group" "default" {
   }
 
   depends_on = [aws_iam_role_policy_attachment.node]
+}
+
+resource "aws_kms_key" "eks" {
+  #checkov:skip=CKV2_AWS_64:Default key policy (account root) is sufficient for a single-account demo
+  description             = "${var.name} EKS secrets encryption"
+  enable_key_rotation     = true
+  deletion_window_in_days = 7
+}
+
+resource "aws_kms_alias" "eks" {
+  name          = "alias/${var.name}-eks"
+  target_key_id = aws_kms_key.eks.key_id
 }

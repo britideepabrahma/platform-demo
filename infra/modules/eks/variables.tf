@@ -17,3 +17,14 @@ variable "max_size" {
   type    = number
   default = 3
 }
+variable "endpoint_public_access" {
+  type        = bool
+  default     = false
+  description = "Expose the Kubernetes API publicly. Keep false in prod; access via VPN/bastion."
+}
+
+variable "public_access_cidrs" {
+  type        = list(string)
+  default     = []
+  description = "Allowed CIDRs if public access is enabled (e.g. office/VPN IPs). Never 0.0.0.0/0."
+}
