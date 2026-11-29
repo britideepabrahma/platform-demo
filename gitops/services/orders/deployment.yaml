@@ -17,6 +17,7 @@ spec:
             - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector-opentelemetry-collector.observability:4317" }
             - { name: OTEL_EXPORTER_OTLP_PROTOCOL, value: grpc }
             - { name: OTEL_RESOURCE_ATTRIBUTES, value: "deployment.environment=dev,service.version=0.1.0" }
+            - { name: OTEL_PYTHON_FASTAPI_EXCLUDED_URLS, value: "healthz" }
           readinessProbe: { httpGet: { path: /healthz, port: 8000 } }
           livenessProbe:  { httpGet: { path: /healthz, port: 8000 } }
           resources:
