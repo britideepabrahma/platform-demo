@@ -1,7 +1,7 @@
 terraform {
   required_providers {
-    kind = { source = "tehcyx/kind",     version = "~> 0.4" }
-    helm = { source = "hashicorp/helm",  version = "~> 2.17" }
+    kind = { source = "tehcyx/kind", version = "~> 0.4" }
+    helm = { source = "hashicorp/helm", version = "~> 2.17" }
   }
 }
 
