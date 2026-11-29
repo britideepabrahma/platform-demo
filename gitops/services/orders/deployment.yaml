@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: orders
-          image: ghcr.io/britideepabrahma/orders:db9265b
+          image: ghcr.io/britideepabrahma/orders:54cbd03
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
