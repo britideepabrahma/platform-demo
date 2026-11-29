@@ -6,7 +6,7 @@ client = TestClient(app)
 def test_health():
     r = client.get("/healthz")
     assert r.status_code == 200
-    assert r.json() == {"ok": True}
+    assert r.json()["ok"] is True
 
 def test_create_order():
     r = client.post("/orders")

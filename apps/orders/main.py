@@ -6,7 +6,7 @@ CHAOS = {"latency_ms": 0, "error_rate": 0.0}
 
 @app.get("/healthz")
 def health():
-    return {"ok": True}
+    return {"ok": True, "version": "0.2.0"}
 
 @app.post("/orders")
 def create_order():
