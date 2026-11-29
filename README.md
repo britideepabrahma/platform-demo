@@ -1,7 +1,7 @@
 # Platform Demo – GitOps, Observability & Infrastructure as Code
 
-![app-orders](https://github.com/YOURNAME/platform-demo/actions/workflows/app-orders.yml/badge.svg)
-![infra](https://github.com/YOURNAME/platform-demo/actions/workflows/infra.yml/badge.svg)
+![app-orders](https://github.com/britideepabrahma/platform-demo/actions/workflows/app-orders.yml/badge.svg)
+![infra](https://github.com/britideepabrahma/platform-demo/actions/workflows/infra.yml/badge.svg)
 
 A hands-on platform engineering project: a small microservice deployed to Kubernetes via **GitOps (ArgoCD)**, instrumented with **OpenTelemetry**, monitored with **Prometheus/Grafana**, traced in **Jaeger** and **Datadog**, with infrastructure defined in **Terraform** – including a production-style **AWS EKS** setup that is validated and security-scanned in CI.
 
@@ -163,4 +163,4 @@ To deploy it for real: create the S3 state bucket, configure AWS credentials, th
 
 ## Author
 
-Your Name – [LinkedIn](https://linkedin.com/in/yourprofile)
+Britideepa Brahma – [LinkedIn](https://linkedin.com/in/britideepa)

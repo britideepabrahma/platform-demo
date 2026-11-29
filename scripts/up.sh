@@ -10,8 +10,6 @@ echo ">> Creating cluster + ArgoCD"
 kubectl config use-context kind-platform-demo
 
 echo ">> Building and loading app image"
-docker build -t orders:0.1.0 apps/orders
-kind load docker-image orders:0.1.0 --name platform-demo
 
 if [ -n "$DD_API_KEY" ]; then
   echo ">> Creating Datadog secret"
